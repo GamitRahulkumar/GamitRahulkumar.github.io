@@ -4,31 +4,1342 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rahul | Shopify Developer</title>
+  <meta name="theme-color" content="#0b1020">
+
+  <title>Rahul Gamit | Shopify Developer</title>
+
+  <meta name="description" content="Rahul Gamit is a Shopify Developer with 6+ years of experience in custom Shopify theme development, Liquid, JavaScript and e-commerce solutions.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101827;
-      color: white;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      text-align: center;
+    :root {
+      --bg: #0b1020;
+      --surface: #111a2d;
+      --surface-light: #162239;
+      --primary: #8b9cff;
+      --secondary: #54d6c5;
+      --text: #f5f7ff;
+      --muted: #a1acc2;
+      --border: rgba(255,255,255,.09);
+      --container: 1120px;
     }
-    main { padding: 30px; }
-    h1 { font-size: 42px; }
-    p { color: #b8c3d4; line-height: 1.8; }
-    a { color: #65c8ff; }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(90%, var(--container));
+      margin: auto;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 45px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--secondary);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    /* HEADER */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(11,16,32,.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--secondary);
+    }
+
+    .nav-cta {
+      padding: 10px 18px;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      color: white;
+      border: 0;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 660px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 85% 30%, rgba(110,119,255,.15), transparent 35%),
+        radial-gradient(ellipse at 10% 80%, rgba(84,214,197,.09), transparent 35%);
+    }
+
+    .hero-content {
+      max-width: 780px;
+      padding: 100px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 15px;
+      background: rgba(84,214,197,.08);
+      border: 1px solid rgba(84,214,197,.25);
+      border-radius: 30px;
+      color: var(--secondary);
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+
+    .availability::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--secondary);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.12;
+      margin-bottom: 22px;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-description {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 23px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .3s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #10152a;
+    }
+
+    .btn-primary:hover {
+      background: #a9b5ff;
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 55px;
+      margin-top: 65px;
+    }
+
+    .stat h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+    }
+
+    .stat p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .about-card {
+      background: linear-gradient(145deg, #172441, #111a2d);
+      border: 1px solid var(--border);
+      padding: 35px;
+      border-radius: 18px;
+    }
+
+    .about-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 23px;
+      margin-bottom: 20px;
+    }
+
+    .about-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .about-info span:first-child {
+      color: var(--muted);
+    }
+
+    .about-info span:last-child {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    /* SKILLS */
+
+    .skills {
+      background: #0e1628;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 17px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 23px;
+      border-radius: 12px;
+      transition: .3s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-5px);
+    }
+
+    .skill-icon {
+      font-size: 27px;
+      margin-bottom: 12px;
+    }
+
+    .skill-card h3 {
+      font-size: 15px;
+      margin-bottom: 7px;
+    }
+
+    .skill-card p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* PROJECTS */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: .3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(139,156,255,.6);
+    }
+
+    .project-visual {
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #202d50, #17203a);
+    }
+
+    .project-visual span {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: rgba(255,255,255,.85);
+    }
+
+    .project-visual small {
+      position: absolute;
+      bottom: 15px;
+      right: 18px;
+      color: rgba(255,255,255,.5);
+      font-size: 11px;
+    }
+
+    .project-content {
+      padding: 27px;
+    }
+
+    .project-category {
+      color: var(--secondary);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .project-content h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      margin: 9px 0 12px;
+    }
+
+    .project-content p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tags span {
+      padding: 6px 10px;
+      background: rgba(139,156,255,.1);
+      color: #b5c0ff;
+      border-radius: 5px;
+      font-size: 11px;
+    }
+
+    /* EXPERIENCE */
+
+    .experience {
+      background: #0e1628;
+    }
+
+    .experience-card {
+      max-width: 800px;
+      border-left: 2px solid var(--primary);
+      padding: 5px 0 5px 30px;
+      position: relative;
+    }
+
+    .experience-card::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 8px;
+      width: 14px;
+      height: 14px;
+      background: var(--primary);
+      border-radius: 50%;
+    }
+
+    .experience-date {
+      color: var(--secondary);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .experience-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      margin: 8px 0;
+    }
+
+    .experience-card h4 {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .experience-card ul {
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .experience-card li {
+      margin-bottom: 10px;
+    }
+
+    /* SERVICES */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+
+    .service-card .service-icon {
+      font-size: 30px;
+      margin-bottom: 17px;
+    }
+
+    .service-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* CONTACT */
+
+    .contact-box {
+      text-align: center;
+      background: linear-gradient(135deg, #19294a, #172039);
+      border: 1px solid var(--border);
+      padding: 65px 25px;
+      border-radius: 20px;
+    }
+
+    .contact-box h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(30px, 5vw, 43px);
+      margin-bottom: 15px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 28px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-top: 28px;
+    }
+
+    .social-links a {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .social-links a:hover {
+      color: var(--secondary);
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-content p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .back-top {
+      color: var(--secondary);
+      font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 25px 5%;
+        background: #10182b;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .section {
+        padding: 70px 0;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-content {
+        padding: 85px 0;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .hero-stats {
+        gap: 30px;
+        margin-top: 45px;
+      }
+
+      .stat h3 {
+        font-size: 25px;
+      }
+
+      .projects-grid,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-card {
+        padding: 24px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .contact-box {
+        padding: 45px 20px;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <main>
-    <h1>Hello, I'm Rahul 👋</h1>
-    <h2>Shopify Developer</h2>
-    <p>6+ years of experience in Shopify theme development,<br>
-    Liquid, JavaScript, HTML and CSS.</p>
-    <a href="https://www.linkedin.com/">Connect with me on LinkedIn</a>
-  </main>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
+
+      <a href="#home" class="logo">Rahul<span>.</span></a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation" aria-expanded="false">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="nav-cta">Let's Talk ↗</a>
+
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+
+      <div class="hero-content">
+
+        <div class="availability">
+          Open to Shopify Developer Opportunities
+        </div>
+
+        <h1>
+          Hi, I'm Rahul Gamit.<br>
+          Shopify <span>Developer</span>
+        </h1>
+
+        <p class="hero-description">
+          I build custom Shopify storefronts and e-commerce experiences
+          using Shopify Liquid, JavaScript, HTML and CSS.
+          With 6+ years of development experience, I focus on creating
+          scalable, responsive and user-friendly online stores.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">
+            Explore My Work ↗
+          </a>
+
+          <a href="assets/resume.pdf"
+             class="btn btn-outline" download>
+            Download Resume ↓
+          </a>
+        </div>
+
+        <div class="hero-stats">
+
+          <div class="stat">
+            <h3>6+</h3>
+            <p>Years Experience</p>
+          </div>
+
+          <div class="stat">
+            <h3>Shopify</h3>
+            <p>Development Focus</p>
+          </div>
+
+          <div class="stat">
+            <h3>Custom</h3>
+            <p>E-commerce Solutions</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">About Me</span>
+        <h2>A little about my journey</h2>
+      </div>
+
+      <div class="about-grid">
+
+        <div class="about-text">
+
+          <p>
+            I'm Rahul Gamit, a Shopify Developer with 6+ years of
+            experience in web development and e-commerce solutions.
+          </p>
+
+          <p>
+            My primary expertise is Shopify theme development,
+            Shopify Liquid, JavaScript, HTML5 and CSS3. I have
+            hands-on experience developing custom Shopify themes,
+            modifying existing themes and building dynamic storefront
+            functionalities.
+          </p>
+
+          <p>
+            I have worked on custom product bundles, AJAX cart
+            functionality, product add-ons, variant-based product
+            customization, metafields, metaobjects and third-party
+            app integrations.
+          </p>
+
+          <p>
+            I enjoy solving complex storefront challenges and
+            converting business requirements into practical,
+            responsive e-commerce experiences.
+          </p>
+
+        </div>
+
+        <div class="about-card">
+
+          <h3>Personal Information</h3>
+
+          <div class="about-info">
+            <span>Name</span>
+            <span>Rahul Gamit</span>
+          </div>
+
+          <div class="about-info">
+            <span>Role</span>
+            <span>Shopify Developer</span>
+          </div>
+
+          <div class="about-info">
+            <span>Experience</span>
+            <span>6+ Years</span>
+          </div>
+
+          <div class="about-info">
+            <span>Location</span>
+            <span>Surat, Gujarat, India</span>
+          </div>
+
+          <div class="about-info">
+            <span>Specialization</span>
+            <span>Shopify Theme Development</span>
+          </div>
+
+          <div class="about-info">
+            <span>Availability</span>
+            <span>Open to Opportunities</span>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SKILLS -->
+  <section class="section skills" id="skills">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">Technical Skills</span>
+        <h2>Technologies I work with</h2>
+        <p>
+          My technical toolkit for building and customizing
+          modern Shopify storefronts.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <div class="skill-icon">🛍️</div>
+          <h3>Shopify Development</h3>
+          <p>Shopify 2.0, Theme Development, Theme Customization</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">💧</div>
+          <h3>Shopify Liquid</h3>
+          <p>Liquid Objects, Filters, Tags, Sections and Snippets</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">⚡</div>
+          <h3>JavaScript</h3>
+          <p>ES6+, DOM Manipulation, AJAX, Fetch API and Events</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🎨</div>
+          <h3>HTML5 & CSS3</h3>
+          <p>Responsive Design, Flexbox, Grid and Animations</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🧩</div>
+          <h3>Metafields & Metaobjects</h3>
+          <p>Dynamic Content and Custom Data Management</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🛒</div>
+          <h3>Cart & Product Features</h3>
+          <p>AJAX Cart, Product Bundles, Upsells and Add-ons</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🔌</div>
+          <h3>App Integrations</h3>
+          <p>Subscription Apps, Checkout Rules and Third-party Apps</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🚀</div>
+          <h3>Tools & Optimization</h3>
+          <p>Git, GitHub, Shopify CLI, PageSpeed and Theme Check</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">Portfolio</span>
+        <h2>Featured Shopify Projects</h2>
+        <p>
+          Some of the custom Shopify development work and
+          e-commerce solutions I have worked on.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- PROJECT 1 -->
+        <article class="project-card">
+
+          <div class="project-visual">
+            <span>HEYNU</span>
+            <small>01 / Custom Theme</small>
+          </div>
+
+          <div class="project-content">
+
+            <span class="project-category">Custom Shopify Theme</span>
+
+            <h3>Heynu – Custom Theme Development</h3>
+
+            <p>
+              Developed a custom Shopify theme from scratch,
+              focusing on storefront structure, reusable theme
+              components and responsive user experience.
+            </p>
+
+            <div class="tags">
+              <span>Shopify Liquid</span>
+              <span>JavaScript</span>
+              <span>HTML</span>
+              <span>CSS</span>
+            </div>
+
+          </div>
+        </article>
+
+
+        <!-- PROJECT 2 -->
+        <article class="project-card">
+
+          <div class="project-visual">
+            <span>BUILD YOUR BUNDLE</span>
+            <small>02 / Product Bundles</small>
+          </div>
+
+          <div class="project-content">
+
+            <span class="project-category">Custom Bundle Functionality</span>
+
+            <h3>The Organic Protein Company</h3>
+
+            <p>
+              Developed a custom Build Your Own Bundle product
+              experience with Juo subscription integration.
+              Also implemented UK-only shipping restrictions
+              using the Blockit Checkout Rule app for selected products.
+            </p>
+
+            <div class="tags">
+              <span>Shopify Liquid</span>
+              <span>JavaScript</span>
+              <span>Juo</span>
+              <span>Blockit</span>
+            </div>
+
+          </div>
+        </article>
+
+
+        <!-- PROJECT 3 -->
+        <article class="project-card">
+
+          <div class="project-visual">
+            <span>UPDOWNDESK</span>
+            <small>03 / Product Add-ons</small>
+          </div>
+
+          <div class="project-content">
+
+            <span class="project-category">Product Customization</span>
+
+            <h3>UpDownDesk – Product Add-on Functionality</h3>
+
+            <p>
+              Worked on custom product add-on functionality
+              to enhance the product purchasing experience
+              and support additional product selections.
+            </p>
+
+            <div class="tags">
+              <span>Shopify Liquid</span>
+              <span>JavaScript</span>
+              <span>Product Variants</span>
+              <span>AJAX</span>
+            </div>
+
+          </div>
+        </article>
+
+
+        <!-- PROJECT 4 -->
+        <article class="project-card">
+
+          <div class="project-visual">
+            <span>SMART CART</span>
+            <small>04 / Cart Experience</small>
+          </div>
+
+          <div class="project-content">
+
+            <span class="project-category">Cart & Variant Synchronization</span>
+
+            <h3>Dynamic Bundle & Cart Drawer</h3>
+
+            <p>
+              Implemented a custom bundle experience where
+              the add-on product changes based on the main
+              product's selected color variant and stays
+              synchronized with the cart drawer.
+            </p>
+
+            <div class="tags">
+              <span>JavaScript</span>
+              <span>AJAX Cart</span>
+              <span>Variants</span>
+              <span>Cart Drawer</span>
+            </div>
+
+          </div>
+        </article>
+
+
+        <!-- PROJECT 5 -->
+        <article class="project-card">
+
+          <div class="project-visual">
+            <span>DYNAMIC CONTENT</span>
+            <small>05 / Metaobjects</small>
+          </div>
+
+          <div class="project-content">
+
+            <span class="project-category">Dynamic Storefront</span>
+
+            <h3>Dog Breed Dynamic Pages</h3>
+
+            <p>
+              Worked with Shopify metaobjects and metafields
+              to manage structured dog breed content and
+              create reusable dynamic breed page experiences
+              for a large collection of breed pages.
+            </p>
+
+            <div class="tags">
+              <span>Metaobjects</span>
+              <span>Metafields</span>
+              <span>Shopify Liquid</span>
+              <span>Dynamic Pages</span>
+            </div>
+
+          </div>
+        </article>
+
+
+        <!-- PROJECT 6 -->
+        <article class="project-card">
+
+          <div class="project-visual">
+            <span>STORE OPTIMIZATION</span>
+            <small>06 / Performance</small>
+          </div>
+
+          <div class="project-content">
+
+            <span class="project-category">Store Optimization</span>
+
+            <h3>Shopify Store Performance & Bug Fixes</h3>
+
+            <p>
+              Worked on Shopify storefront improvements,
+              theme bug fixing, responsive layout adjustments,
+              JavaScript and CSS optimization, and page
+              performance enhancements.
+            </p>
+
+            <div class="tags">
+              <span>Shopify</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>PageSpeed</span>
+            </div>
+
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- EXPERIENCE -->
+  <section class="section experience" id="experience">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">Career Journey</span>
+        <h2>Work Experience</h2>
+        <p>
+          My professional experience in Shopify development
+          and e-commerce solutions.
+        </p>
+      </div>
+
+      <div class="experience-card">
+
+        <span class="experience-date">December 2023 – October 2026</span>
+
+        <h3>Shopify Developer</h3>
+
+        <h4>Cirkle Studio Pvt. Ltd.</h4>
+
+        <ul>
+          <li>
+            Developed and customized Shopify themes using
+            Shopify Liquid, JavaScript, HTML and CSS.
+          </li>
+
+          <li>
+            Built custom storefront features, product
+            functionalities and responsive sections.
+          </li>
+
+          <li>
+            Implemented custom product bundles, add-ons,
+            AJAX cart features and cart drawer enhancements.
+          </li>
+
+          <li>
+            Worked with Shopify metafields, metaobjects and
+            third-party application integrations.
+          </li>
+
+          <li>
+            Troubleshot theme issues and worked on
+            storefront performance and optimization.
+          </li>
+        </ul>
+
+      </div>
+
+      <p style="color:var(--muted);font-size:13px;margin-top:25px;">
+        6+ years of overall web development experience.
+        Additional earlier employment details can be added here.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">What I Do</span>
+        <h2>My Development Services</h2>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-icon">🛍️</div>
+          <h3>Shopify Theme Development</h3>
+          <p>
+            Custom Shopify themes, theme customization,
+            sections, snippets and Shopify 2.0 development.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🧩</div>
+          <h3>Custom Storefront Features</h3>
+          <p>
+            Custom product functionality, variant selection,
+            dynamic sections and interactive storefront features.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🛒</div>
+          <h3>Cart & Bundle Development</h3>
+          <p>
+            Product bundles, add-ons, AJAX cart,
+            upsells and cart drawer customization.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🔗</div>
+          <h3>Shopify App Integrations</h3>
+          <p>
+            Third-party application integrations,
+            subscription features and storefront integrations.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">📊</div>
+          <h3>Metafields & Metaobjects</h3>
+          <p>
+            Dynamic content management, structured data
+            and reusable storefront templates.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">⚡</div>
+          <h3>Bug Fixing & Optimization</h3>
+          <p>
+            Theme troubleshooting, responsive fixes,
+            storefront improvements and performance work.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+
+      <div class="contact-box">
+
+        <span class="eyebrow">Get In Touch</span>
+
+        <h2>Let's build something great together.</h2>
+
+        <p>
+          Looking for a Shopify Developer for your next
+          e-commerce project? I'd love to connect and
+          discuss how I can contribute to your team.
+        </p>
+
+        <!-- REPLACE WITH YOUR REAL EMAIL -->
+        <a href="mailto:YOUR_EMAIL@example.com"
+           class="btn btn-primary">
+          Send Me an Email ↗
+        </a>
+
+        <div class="social-links">
+
+          <a href="https://github.com/GamitRahulkumar"
+             target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+
+          <!-- REPLACE WITH YOUR LINKEDIN PROFILE URL -->
+          <a href="YOUR_LINKEDIN_PROFILE_URL"
+             target="_blank" rel="noopener noreferrer">
+            LinkedIn ↗
+          </a>
+
+          <a href="#home">Back to Home ↑</a>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+
+      <a href="#home" class="logo">Rahul<span>.</span></a>
+
+      <p>
+        © <span id="currentYear"></span> Rahul Gamit.
+        Designed & Developed with ❤️
+      </p>
+
+      <a href="#home" class="back-top">
+        Back to Top ↑
+      </a>
+
+    </div>
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('active');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    // Close menu after clicking a navigation link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    // Dynamic copyright year
+    document.getElementById('currentYear').textContent =
+      new Date().getFullYear();
+  </script>
+
 </body>
 </html>
